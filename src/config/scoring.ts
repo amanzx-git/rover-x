@@ -1,0 +1,16 @@
+﻿export const scoring = {
+  correct: 100,
+  incorrect: -10,
+  discovery: 50,
+  collision: -20,
+  delivery: 200,
+  autonomous: 150,
+  parking: 200,
+  respawn: -50,
+  target: 35,
+  crossing: 80,
+  bridge: 90,
+  charge: 60,
+  pickup: 45,
+  finish: 100,
+} as const

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "..",
+    "outDir": "dist",
+    "paths": { "zustand/vanilla": ["./node_modules/zustand/vanilla.d.ts"] }
+  },
+  "include": ["*.ts", "../shared/lobby.ts"]
+}

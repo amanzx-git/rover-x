@@ -1,0 +1,77 @@
+﻿.tv-shell {
+  --tv-paper: #eee8d6;
+  --tv-dim: #aec2b6;
+  --tv-line: #425950;
+  background: #172a26;
+  color: var(--tv-paper);
+  height: 100dvh;
+  overflow: auto;
+  padding: clamp(14px, 2.2vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 24px);
+}
+.tv-header { display: grid; grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; align-items: center; gap: 16px; border-bottom: 1px solid var(--tv-line); padding-bottom: 12px; }
+.tv-header > div:first-child { display: grid; gap: 4px; }
+.tv-brand { font-size: clamp(22px, 2.9vw, 55px); letter-spacing: .15em; line-height: 1; }
+.tv-header span, .tv-header p { color: var(--tv-dim); }
+.tv-title { text-align: center; overflow-wrap: anywhere; }
+.tv-title h1 { margin: 0 0 4px; font-size: clamp(18px, 2vw, 38px); }
+.tv-title p { margin: 0; font-variant-numeric: tabular-nums; }
+.tv-title p span { margin-inline: 4px; }
+.tv-toolbar { justify-content: flex-end; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tv-toolbar button, .tv-camera select { padding: 7px 9px; border-radius: 5px; border: 1px solid #5d786c; color: var(--tv-paper); background: #2c443a; font: inherit; font-size: clamp(10px, 0.9vw, 15px); cursor: pointer; }
+.tv-status { font-size: clamp(11px, .9vw, 16px); }
+.tv-board { position: relative; display: grid; gap: clamp(8px, 1.4vh, 18px); }
+.tv-headline h2, .tv-achievements h2 { margin: 0; font-size: clamp(16px, 1.45vw, 26px); letter-spacing: .02em; }
+.tv-podium { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr); gap: 12px; }
+.podium-team { --medal: #c9a36d; border: 1px solid var(--tv-line); border-top: 3px solid var(--team); border-radius: 9px; min-width: 0; min-height: 105px; padding: clamp(8px, 1.4vw, 24px); background: #243b33; }
+.podium-team.gold { --medal: #f3d183; grid-column: 2; grid-row: 1; border-top-color: var(--team); background: #3c452e; }
+.podium-team.silver { --medal: #d0dfde; grid-column: 1; grid-row: 1; }
+.podium-team.bronze { --medal: #e9b486; grid-column: 3; grid-row: 1; }
+.podium-team h2 { margin: 5px 0 3px; font-size: clamp(15px, 1.8vw, 36px); overflow-wrap: anywhere; line-height: 1.05; }
+.podium-team p { color: var(--tv-dim); margin: 0 0 5px; font-size: clamp(11px, 1vw, 17px); overflow-wrap: anywhere; }
+.podium-team strong { font-size: clamp(15px, 1.4vw, 26px); color: var(--medal); }
+.podium-medal { width: 1.8em; height: 1.8em; border-radius: 50%; display: grid; place-items: center; background: var(--medal); color: #192b25; font-weight: 900; }
+.final-podium .podium-team { border-color: var(--medal); animation: tv-podium-in 650ms ease both; }
+.final-podium .silver { animation-delay: 140ms; }
+.final-podium .bronze { animation-delay: 240ms; }
+@keyframes tv-podium-in { from { opacity: 0; transform: translateY(20px) scale(.98); } }
+.tv-details { display: grid; grid-template-columns: minmax(0, 3fr) minmax(150px, 1fr); gap: 14px; align-items: start; }
+.tv-rankings { --row: clamp(45px, 5.95vh, 76px); list-style: none; margin: 0; padding: 0; position: relative; height: calc(var(--teams) * var(--row)); }
+.tv-rankings li { height: calc(var(--row) - 4px); position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 1.3em minmax(0, 1.75fr) minmax(0, 1fr) minmax(62px, .5fr); align-items: center; gap: 9px; padding: 4px 10px; background: #263e35; border-radius: 5px; border-left: 4px solid var(--team); transform: translateY(calc(var(--rank) * var(--row))); transition: transform 420ms cubic-bezier(.2,.8,.2,1); }
+.tv-rank { font-weight: 900; color: #e5d8a8; }
+.tv-team, .tv-progress { display: grid; gap: 1px; min-width: 0; }
+.tv-team strong { font-size: clamp(12px, 1.2vw, 22px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-team span, .tv-progress span { color: var(--tv-dim); font-size: clamp(10px, .82vw, 15px); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-progress progress { width: 100%; height: 5px; accent-color: #9bc2a8; }
+.tv-score { position: relative; text-align: right; white-space: nowrap; font-size: clamp(12px, 1.2vw, 23px); font-variant-numeric: tabular-nums; }
+.tv-score small { font-size: .65em; color: var(--tv-dim); }
+.tv-score span { position: absolute; bottom: 80%; right: 0; color: #f3d183; pointer-events: none; animation: tv-score-rise 900ms ease-out both; }
+@keyframes tv-score-rise { from { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
+.tv-achievements { padding: 10px 13px; border: 1px solid var(--tv-line); border-radius: 7px; background: #23382f; min-width: 0; }
+.tv-achievements ul { list-style: none; margin: 7px 0 0; padding: 0; }
+.tv-achievements li { display: grid; gap: 2px; padding: 7px 0; border-top: 1px solid var(--tv-line); overflow-wrap: anywhere; animation: tv-podium-in 330ms ease both; }
+.tv-achievements li span, .tv-achievements p { color: var(--tv-dim); font-size: clamp(11px, .9vw, 17px); }
+.tv-arena { flex: 1; min-height: 280px; position: relative; border: 1px solid var(--tv-line); border-radius: 9px; overflow: hidden; }
+.tv-camera { position: absolute; top: 12px; left: 12px; background: #223a32; border-radius: 6px; padding: 7px; display: flex; gap: 8px; align-items: center; }
+.tv-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.tv-confetti i { position: absolute; top: -15px; width: 7px; height: 11px; animation: tv-fall linear both; }
+@keyframes tv-fall { to { opacity: 0; transform: translateY(65vh) rotate(520deg); } }
+@media (max-width: 740px) {
+  .tv-header { grid-template-columns: 1fr 1fr; }
+  .tv-toolbar { grid-column: span 2; justify-content: flex-start; }
+  .tv-title { text-align: right; }
+  .tv-details { grid-template-columns: 1fr; }
+  .tv-podium { gap: 5px; }
+  .podium-team { padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-rankings li { transition: none; }
+  .final-podium .podium-team, .tv-achievements li { animation: none; }
+  .tv-confetti, .tv-score span { display: none; }
+}
+.tv-connection { border: 1px solid var(--tv-line); border-radius: 7px; padding: 14px; }
+.tv-connection p { margin: 0 0 8px; }
+.tv-connection .tv-toolbar { justify-content: flex-start; }
+.tv-connection a { color: var(--tv-paper); }
